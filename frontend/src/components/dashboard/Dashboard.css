@@ -1,0 +1,432 @@
+/* ===========================
+        DASHBOARD
+=========================== */
+
+#dashboard {
+  width: 100%;
+  min-height: calc(100vh - 70px);
+
+  display: grid;
+  grid-template-columns: 280px 1fr 280px;
+  gap: 25px;
+
+  padding: 25px;
+
+  background: #0d1117;
+  color: #f0f6fc;
+
+  box-sizing: border-box;
+}
+
+/* ===========================
+        PANELS
+=========================== */
+
+.left-panel,
+.right-panel,
+main {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  padding: 20px;
+
+  min-width: 0;
+}
+
+/* ===========================
+      PROFILE CARD
+=========================== */
+
+.profile-card {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.avatar {
+  width: 90px;
+  height: 90px;
+
+  margin: 0 auto 15px;
+
+  border-radius: 50%;
+
+  background: #238636;
+  color: white;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.profile-card h3 {
+  margin-bottom: 10px;
+}
+
+.profile-card p {
+  color: #8b949e;
+  margin-bottom: 20px;
+}
+
+/* ===========================
+      BUTTONS
+=========================== */
+
+.green-btn {
+  width: 100%;
+
+  padding: 12px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #238636;
+  color: white;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.green-btn:hover {
+  background: #2ea043;
+}
+
+.view-btn {
+  padding: 8px 18px;
+
+  border: none;
+  border-radius: 6px;
+
+  background: #238636;
+  color: white;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.view-btn:hover {
+  background: #2ea043;
+}
+
+/* ===========================
+        STATS
+=========================== */
+
+.stats-card h3 {
+  margin-bottom: 15px;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+
+  padding: 12px 0;
+
+  border-bottom: 1px solid #30363d;
+}
+
+.stat-row:last-child {
+  border-bottom: none;
+}
+
+/* ===========================
+      MAIN HEADER
+=========================== */
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 25px;
+  gap: 15px;
+}
+
+.main-header input {
+  width: 320px;
+
+  padding: 12px;
+
+  background: #0d1117;
+  color: white;
+
+  border: 1px solid #30363d;
+  border-radius: 8px;
+
+  outline: none;
+}
+
+.main-header input:focus {
+  border-color: #58a6ff;
+}
+
+/* ===========================
+      REPOSITORY CARD
+=========================== */
+
+.repo-card {
+  background: #21262d;
+
+  border: 1px solid #30363d;
+  border-radius: 10px;
+
+  padding: 18px;
+  margin-bottom: 18px;
+
+  transition: 0.3s;
+
+  cursor: pointer;
+}
+
+.repo-card:hover {
+  transform: translateY(-3px);
+  border-color: #58a6ff;
+}
+
+.repo-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+
+  margin-bottom: 15px;
+}
+
+.repo-top h3 {
+  color: #58a6ff;
+  margin-bottom: 6px;
+}
+
+.repo-top p {
+  color: #8b949e;
+}
+
+/* ===========================
+      FIXED BADGE SIZE
+=========================== */
+
+.public,
+.private {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+
+  border-radius: 12px;
+
+  white-space: nowrap;
+
+  min-width: 60px;
+  height: fit-content;
+}
+
+.public {
+  background: rgba(46, 160, 67, 0.15);
+  color: #3fb950;
+}
+
+.private {
+  background: rgba(248, 81, 73, 0.15);
+  color: #f85149;
+}
+
+/* ===========================
+      REPO FOOTER
+=========================== */
+
+.repo-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  color: #8b949e;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ===========================
+      EMPTY STATE
+=========================== */
+
+.empty-box {
+  text-align: center;
+
+  padding: 60px 20px;
+
+  color: #8b949e;
+
+  border: 2px dashed #30363d;
+  border-radius: 12px;
+}
+
+/* ===========================
+      RIGHT PANEL FIX
+=========================== */
+
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.suggested {
+  margin-bottom: 10px;
+}
+
+.suggested h3,
+.events h3 {
+  margin-bottom: 15px;
+}
+
+/* ===========================
+      SUGGESTED CARD
+=========================== */
+
+.suggest-card {
+  background: #21262d;
+
+  border: 1px solid #30363d;
+  border-radius: 10px;
+
+  padding: 12px;
+  margin-bottom: 12px;
+
+  transition: 0.3s;
+
+  cursor: pointer;
+}
+
+.suggest-card:hover {
+  border-color: #58a6ff;
+}
+
+.suggest-card strong {
+  color: #58a6ff;
+}
+
+.suggest-card p {
+  margin-top: 6px;
+  color: #8b949e;
+  font-size: 14px;
+}
+
+/* ===========================
+      EVENTS
+=========================== */
+
+.events ul {
+  list-style: none;
+  padding: 0;
+}
+
+.events li {
+  padding: 12px;
+
+  margin-bottom: 10px;
+
+  border-radius: 8px;
+
+  background: #21262d;
+}
+
+/* ===========================
+      HAMBURGER BUTTON FIX
+=========================== */
+
+.hamburger-btn {
+  position: fixed;
+  top: 85px;
+  left: 15px;
+
+  z-index: 1000;
+
+  background: #21262d;
+  color: white;
+
+  border: 1px solid #30363d;
+  border-radius: 8px;
+
+  padding: 8px 10px;
+
+  cursor: pointer;
+}
+
+/* ===========================
+      SCROLLBAR
+=========================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #58a6ff;
+}
+
+/* ===========================
+      RESPONSIVE
+=========================== */
+
+@media (max-width: 1200px) {
+  #dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .left-panel {
+    order: 1;
+  }
+
+  main {
+    order: 2;
+  }
+
+  .right-panel {
+    order: 3;
+  }
+
+  .main-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .main-header input {
+    width: 100%;
+  }
+}
+
+/* MOBILE FIX */
+@media (max-width: 768px) {
+  #dashboard {
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .repo-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .repo-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+
+
+
+
+

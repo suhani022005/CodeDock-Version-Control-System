@@ -1,0 +1,57 @@
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 260px;
+  height: 100vh;
+
+  background: #111;
+  color: white;
+
+  padding: 20px;
+
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+
+  z-index: 1001;
+}
+
+/* Open state */
+.sidebar.active {
+  transform: translateX(0);
+}
+
+/* Overlay */
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.5);
+
+  z-index: 1000;
+
+  cursor: pointer;
+}
+
+/* Menu styling (optional but recommended) */
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+.sidebar ul li {
+  padding: 12px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+.sidebar ul li:hover {
+  background: #21262d;
+}

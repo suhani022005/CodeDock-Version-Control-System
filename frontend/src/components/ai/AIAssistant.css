@@ -1,0 +1,74 @@
+.ai-container {
+  min-height: calc(100vh - 70px);
+  background: #0d1117;
+  color: #f0f6fc;
+  padding: 40px;
+}
+
+.ai-container h1 {
+  margin-bottom: 10px;
+}
+
+.ai-chat {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.ai-chat textarea {
+  width: 100%;
+  min-height: 180px;
+  background: #161b22;
+  color: white;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 15px;
+  resize: vertical;
+  font-size: 16px;
+}
+
+.ai-chat button {
+  width: 150px;
+  padding: 12px;
+  background: #238636;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.ai-chat button:hover {
+  background: #2ea043;
+}
+
+.ai-response {
+  margin-top: 20px;
+  padding: 20px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  color: #f0f6fc;
+}
+
+.ai-response h3 {
+  margin: 0 0 10px 0;
+  color: #58a6ff;
+}
+
+.ai-response p {
+  margin: 0;
+  white-space: pre-wrap;
+  line-height: 1.7;
+}
+
+.ai-chat button:disabled {
+  background: #30363d;
+  cursor: not-allowed;
+}
+
+.ai-chat textarea:focus {
+  outline: none;
+  border-color: #58a6ff;
+}
