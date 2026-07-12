@@ -45,13 +45,22 @@ async function signup(req, res) {
     const hashedPassword = await bcrypt.hash(password, salt);
 
     const result = await usersCollection.insertOne({
-      username,
-      email,
-      password: hashedPassword,
-      repositories: [],
-      followedUsers: [],
-      starRepos: [],
-    });
+  username,
+  email,
+  password: hashedPassword,
+
+  fullName: "",
+  bio: "",
+  location: "",
+  website: "",
+  linkedin: "",
+  github: "",
+  profileImage: "",
+
+  repositories: [],
+  followedUsers: [],
+  starRepos: [],
+});
 
     const token = jwt.sign(
       { id: result.insertedId },
@@ -170,46 +179,77 @@ async function getUserProfile(req, res) {
   }
 }
 
-async function updateUserProfile(req, res) {
-  const { email, password } = req.body;
 
+async function updateUserProfile(req, res) {
   try {
     await connectClient();
 
     const db = client.db("codedock");
     const usersCollection = db.collection("users");
 
-    let updateFields = {};
+    const {
+      username,
+      email,
+      fullName,
+      bio,
+      location,
+      website,
+      linkedin,
+      password,
+    } = req.body;
 
+    const updateFields = {};
+
+    if (username) updateFields.username = username;
     if (email) updateFields.email = email;
+    if (fullName !== undefined) updateFields.fullName = fullName;
+    if (bio !== undefined) updateFields.bio = bio;
+    if (location !== undefined) updateFields.location = location;
+    if (website !== undefined) updateFields.website = website;
+    if (linkedin !== undefined) updateFields.linkedin = linkedin;
 
+    // Save uploaded image filename
+    if (req.file) {
+      updateFields.profileImage = req.file.filename;
+    }
+
+    // Update password only if provided
     if (password) {
       const salt = await bcrypt.genSalt(10);
       updateFields.password = await bcrypt.hash(password, salt);
     }
 
-    const result = await usersCollection.findOneAndUpdate(
-      {
-        _id: new ObjectId(req.params.id),
-      },
-      {
-        $set: updateFields,
-      },
-      {
-        returnDocument: "after",
-        projection: {
-          password: 0,
-        },
-      }
-    );
+    await usersCollection.updateOne(
+  {
+    _id: new ObjectId(req.params.id),
+  },
+  {
+    $set: updateFields,
+  }
+);
 
-    if (!result) {
-      return res.status(404).json({
-        message: "User not found!",
-      });
-    }
+const updatedUser = await usersCollection.findOne(
+  {
+    _id: new ObjectId(req.params.id),
+  },
+  {
+    projection: {
+      password: 0,
+    },
+  }
+);
 
-    res.json(result);
+if (!updatedUser) {
+  return res.status(404).json({
+    message: "User not found!",
+  });
+}
+
+res.json({
+  message: "Profile Updated Successfully",
+  user: updatedUser,
+});
+    
   } catch (err) {
     console.error(err);
     res.status(500).send("Server Error");

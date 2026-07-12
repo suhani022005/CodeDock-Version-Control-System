@@ -8,14 +8,17 @@ const UserSchema = new Schema(
       required: true,
       unique: true,
     },
+
     email: {
       type: String,
       required: true,
       unique: true,
     },
+
     password: {
       type: String,
     },
+
     repositories: [
       {
         type: Schema.Types.ObjectId,
@@ -23,6 +26,7 @@ const UserSchema = new Schema(
         default: [],
       },
     ],
+
     followedUsers: [
       {
         type: Schema.Types.ObjectId,
@@ -30,6 +34,7 @@ const UserSchema = new Schema(
         default: [],
       },
     ],
+
     starRepos: [
       {
         type: Schema.Types.ObjectId,
@@ -37,6 +42,41 @@ const UserSchema = new Schema(
         default: [],
       },
     ],
+
+    fullName: {
+      type: String,
+      default: "",
+    },
+
+    bio: {
+      type: String,
+      default: "",
+    },
+
+    location: {
+      type: String,
+      default: "",
+    },
+
+    website: {
+      type: String,
+      default: "",
+    },
+
+    linkedin: {
+      type: String,
+      default: "",
+    },
+
+    github: {
+      type: String,
+      default: "",
+    },
+
+    profileImage: {
+      type: String,
+      default: "",
+    },
   },
   {
     timestamps: true,

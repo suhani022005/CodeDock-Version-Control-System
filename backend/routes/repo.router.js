@@ -1,4 +1,5 @@
 const express = require("express");
+
 const repoController = require("../controllers/repoController");
 const pushController = require("../controllers/pushController");
 const pullController = require("../controllers/pullController");
@@ -36,20 +37,25 @@ repoRouter.patch("/toggle/:id", repoController.toggleVisibilityById);
    CodeDock Operations
 =========================== */
 
-// Push
+// Push latest commit to S3
 repoRouter.post("/push/:repoId", pushController.pushRepository);
 
-// Pull
+// Pull repository from S3
 repoRouter.post("/pull/:repoId", pullController.pullRepository);
 
-// Revert
+// Revert to a specific commit
 repoRouter.post(
   "/revert/:repoId/:commitId",
   revertController.revertRepository
 );
 
-// Sync Status
+// Repository Sync Status
 repoRouter.get("/sync-status/:repoId", getSyncStatus);
+
+/* ===========================
+   Repository Details
+   (Keep this LAST because :id is dynamic)
+=========================== */
 
 repoRouter.get("/:id", repoController.fetchRepositoryById);
 

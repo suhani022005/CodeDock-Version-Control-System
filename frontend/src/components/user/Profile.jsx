@@ -13,6 +13,12 @@ const Profile = () => {
   const [userDetails, setUserDetails] = useState({
     username: "",
     email: "",
+    fullName: "",
+    bio: "",
+    location: "",
+    website: "",
+    linkedin: "",
+    profileImage: "",
     repositories: [],
     followedUsers: [],
   });
@@ -21,39 +27,40 @@ const Profile = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchProfile = async () => {
-      const userId = localStorage.getItem("userId");
-
-      if (!userId) {
-        navigate("/auth");
-        return;
-      }
-
-      try {
-        const userRes = await axios.get(
-          `http://localhost:3000/user/userProfile/${userId}`
-        );
-
-        setUserDetails(userRes.data);
-
-        const repoRes = await axios.get(
-          `http://localhost:3000/repo/user/${userId}`
-        );
-
-        setRepositories(repoRes.data.repositories || []);
-      } catch (err) {
-        console.error("Error fetching profile:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
     fetchProfile();
-  }, [navigate]);
+  }, []);
+
+  const fetchProfile = async () => {
+    const userId = localStorage.getItem("userId");
+
+    if (!userId) {
+      navigate("/auth");
+      return;
+    }
+
+    try {
+      const userRes = await axios.get(
+        `http://localhost:3000/user/userProfile/${userId}`
+      );
+
+      setUserDetails(userRes.data);
+
+      const repoRes = await axios.get(
+        `http://localhost:3000/repo/user/${userId}`
+      );
+
+      setRepositories(repoRes.data.repositories || []);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const logout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("userId");
+    localStorage.removeItem("username");
 
     setCurrentUser(null);
 
@@ -63,21 +70,93 @@ const Profile = () => {
   return (
     <Layout>
       <section className="profile-page">
+
         {/* LEFT SIDEBAR */}
         <aside className="profile-sidebar">
+
           <div className="profile-avatar">
-            {userDetails.username
-              ? userDetails.username.charAt(0).toUpperCase()
-              : "U"}
+            {userDetails.profileImage ? (
+              <img
+                src={`http://localhost:3000/uploads/${userDetails.profileImage}`}
+                alt="Profile"
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  borderRadius: "50%",
+                  objectFit: "cover",
+                }}
+              />
+            ) : (
+              userDetails.username
+                ? userDetails.username.charAt(0).toUpperCase()
+                : "U"
+            )}
           </div>
 
-          <h2>{userDetails.username}</h2>
+          <div className="profile-details">
 
-          <p>{userDetails.email}</p>
+  <h2>{userDetails.fullName || userDetails.username}</h2>
 
-          <button className="edit-btn">Edit Profile</button>
+  <h4>@{userDetails.username}</h4>
+
+  {userDetails.bio && (
+    <p className="profile-bio">
+      {userDetails.bio}
+    </p>
+  )}
+
+  <div className="profile-meta">
+
+    {userDetails.location && (
+      <div className="meta-item">
+        📍 <span>{userDetails.location}</span>
+      </div>
+    )}
+
+    {userDetails.website && (
+      <div className="meta-item">
+        🌐
+        <a
+          href={userDetails.website}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {userDetails.website.replace(/^https?:\/\//, "")}
+        </a>
+      </div>
+    )}
+
+    {userDetails.linkedin && (
+      <div className="meta-item">
+        💼
+        <a
+          href={userDetails.linkedin}
+          target="_blank"
+          rel="noreferrer"
+        >
+          LinkedIn
+        </a>
+      </div>
+    )}
+
+    <div className="meta-item">
+      ✉️ {userDetails.email}
+    </div>
+
+  </div>
+
+</div>
+
+
+          <button
+            className="edit-btn"
+            onClick={() => navigate("/profile/edit")}
+          >
+            Edit Profile
+          </button>
 
           <div className="profile-stats">
+
             <div className="stat-box">
               <strong>{repositories.length}</strong>
               <span>Repositories</span>
@@ -87,15 +166,21 @@ const Profile = () => {
               <strong>{userDetails.followedUsers?.length || 0}</strong>
               <span>Following</span>
             </div>
+
           </div>
 
-          <button className="logout-btn" onClick={logout}>
+          <button
+            className="logout-btn"
+            onClick={logout}
+          >
             Logout
           </button>
+
         </aside>
 
-        {/* RIGHT SECTION */}
+        {/* RIGHT */}
         <main className="profile-main">
+
           <div className="profile-header">
             <h1>Overview</h1>
           </div>
@@ -114,23 +199,32 @@ const Profile = () => {
               <p>No repositories found.</p>
             ) : (
               repositories.map((repo) => (
-                <div className="repo-card" key={repo._id}>
+                <div
+                  className="repo-card"
+                  key={repo._id}
+                >
                   <h4>{repo.name}</h4>
 
                   <p>{repo.description || "No description"}</p>
 
                   <div className="repo-footer">
                     <span>
-                      {repo.visibility ? "🌍 Public" : "🔒 Private"}
+                      {repo.visibility
+                        ? "🌍 Public"
+                        : "🔒 Private"}
                     </span>
 
-                    <span>{repo.issues?.length || 0} Issues</span>
+                    <span>
+                      {repo.issues?.length || 0} Issues
+                    </span>
                   </div>
                 </div>
               ))
             )}
           </div>
+
         </main>
+
       </section>
     </Layout>
   );

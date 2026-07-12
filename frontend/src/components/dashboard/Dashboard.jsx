@@ -65,6 +65,37 @@ const Dashboard = () => {
     fetchSuggestedRepositories();
   }, [userId]);
 
+  const deleteRepository = async (repoId) => {
+  const confirmDelete = window.confirm(
+    "Are you sure you want to delete this repository?"
+  );
+
+  if (!confirmDelete) return;
+
+  try {
+    const res = await fetch(
+      `http://localhost:3000/repo/delete/${repoId}`,
+      {
+        method: "DELETE",
+      }
+    );
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      throw new Error(data.error || "Delete failed");
+    }
+
+    alert("Repository deleted successfully!");
+
+    fetchRepositories();
+    fetchSuggestedRepositories();
+  } catch (err) {
+    console.error(err);
+    alert(err.message);
+  }
+};
+
   const filteredRepositories = useMemo(() => {
     return repositories.filter((repo) =>
       repo?.name?.toLowerCase().includes(searchQuery.toLowerCase())
@@ -155,19 +186,31 @@ const Dashboard = () => {
                 </div>
 
                 <div className="repo-bottom">
-                  <span>📁 {repo.files?.length || 0} Files</span>
-                  <span>🐞 {repo.issues?.length || 0} Issues</span>
+  <span>📁 {repo.files?.length || 0} Files</span>
+  <span>🐞 {repo.issues?.length || 0} Issues</span>
 
-                  <button
-                    className="view-btn"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      navigate(`/repository/${repo._id}`);
-                    }}
-                  >
-                    Open
-                  </button>
-                </div>
+  <div className="repo-buttons">
+    <button
+      className="view-btn"
+      onClick={(e) => {
+        e.stopPropagation();
+        navigate(`/repository/${repo._id}`);
+      }}
+    >
+      Open
+    </button>
+
+    <button
+      className="delete-btn"
+      onClick={(e) => {
+        e.stopPropagation();
+        deleteRepository(repo._id);
+      }}
+    >
+      Delete
+    </button>
+  </div>
+</div>
 
               </div>
             ))

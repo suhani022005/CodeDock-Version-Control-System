@@ -73,6 +73,8 @@ function startServer() {
   app.use(bodyParser.json());
   app.use(express.json());
 
+  app.use("/uploads", express.static("uploads"));
+
   const mongoURI = process.env.MONGODB_URI;
 
   mongoose
@@ -83,6 +85,13 @@ function startServer() {
   app.use(cors({ origin: "*" }));
 
   app.use("/", mainRouter);
+
+  app.use((err, req, res, next) => {
+  console.error("Multer Error:", err);
+  res.status(500).json({
+    message: err.message,
+  });
+});
 
   let user = "test";
   const httpServer = http.createServer(app);

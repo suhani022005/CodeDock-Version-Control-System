@@ -358,7 +358,7 @@ async function deleteRepositoryById(req, res) {
       });
     }
 
-    const repository = await Repository.findByIdAndDelete(id);
+    const repository = await Repository.findById(id);
 
     if (!repository) {
       return res.status(404).json({
@@ -366,18 +366,41 @@ async function deleteRepositoryById(req, res) {
       });
     }
 
+    // Remove repository from user's repository list
     await User.findByIdAndUpdate(repository.owner, {
       $pull: {
         repositories: repository._id,
       },
     });
 
-    res.json({
+    // Delete all commits
+    await Commit.deleteMany({
+      repoId: repository._id,
+    });
+
+    // Delete all issues
+    await Issue.deleteMany({
+      repository: repository._id,
+    });
+
+    // Delete all activities
+    await Activity.deleteMany({
+      repository: repository._id,
+    });
+
+    // Finally delete repository
+    await Repository.findByIdAndDelete(id);
+
+    return res.json({
+      success: true,
       message: "Repository deleted successfully!",
     });
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: "Server Error" });
+    console.error("Delete Repository Error:", err);
+
+    return res.status(500).json({
+      error: "Server Error",
+    });
   }
 }
 

@@ -8,6 +8,7 @@ import Signup from "./components/auth/Signup";
 import RepositoryDetails from "./components/repository/RepositoryDetails";
 import CreateRepository from "./components/repository/CreateRepository";
 import AIAssistant from "./components/ai/AIAssistant";
+import EditProfile from "./pages/Profile/EditProfile";
 
 import { useAuth } from "./authContext";
 
@@ -59,6 +60,10 @@ const ProjectRoutes = () => {
     {
       path: "/ai-assistant",
       element: <AIAssistant />,
+    },
+    {
+      path: "/profile/edit",
+      element: <EditProfile />,
     },
   ]);
 
