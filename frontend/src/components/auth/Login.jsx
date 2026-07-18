@@ -3,6 +3,7 @@ import { useAuth } from "../../authContext";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../../api/Axios";
 import "./auth.css";
+import Swal from "sweetalert2";
 
 import logo from "../../assets/codedoc-logo.png";
 
@@ -18,7 +19,14 @@ const Login = () => {
     e.preventDefault();
 
     if (!email.trim() || !password.trim()) {
-      alert("Please fill all fields");
+      Swal.fire({
+        icon: "warning",
+        title: "Missing Fields",
+        text: "Please fill all fields",
+        background: "#161b22",
+        color: "#fff",
+        confirmButtonColor: "#238636",
+      });
       return;
     }
 
@@ -40,10 +48,29 @@ const Login = () => {
       setEmail("");
       setPassword("");
 
-      navigate("/");
+      Swal.fire({
+        icon: "success",
+        title: "Login Successful!",
+        text: "Welcome back to CodeDock.",
+        background: "#161b22",
+        color: "#fff",
+        confirmButtonColor: "#238636",
+      }).then(() => {
+        navigate("/");
+      });
+
     } catch (err) {
       console.error("Login Error:", err);
-      alert(err.response?.data?.message || "Login failed");
+
+      Swal.fire({
+        icon: "error",
+        title: "Login Failed",
+        text: err.response?.data?.message || "Login failed",
+        background: "#161b22",
+        color: "#fff",
+        confirmButtonColor: "#d33",
+      });
+
     } finally {
       setLoading(false);
     }
@@ -89,7 +116,7 @@ const Login = () => {
 
       <div className="pass-box">
         <p>
-          New to CodeDoc? <Link to="/signup">Create an account</Link>
+          New to CodeDock? <Link to="/signup">Create an account</Link>
         </p>
       </div>
     </div>

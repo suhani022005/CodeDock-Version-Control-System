@@ -5,6 +5,7 @@ import Layout from "../../layout/Layout";
 import "./Profile.css";
 import HeatMapProfile from "./HeatMap";
 import { useAuth } from "../../authContext";
+import Swal from "sweetalert2";
 
 const Profile = () => {
   const navigate = useNavigate();
@@ -39,15 +40,25 @@ const Profile = () => {
     }
 
     try {
-      const userRes = await axios.get(
-        `http://localhost:3000/user/userProfile/${userId}`
-      );
+     const userRes = await axios.get(
+  `http://localhost:3000/user/userProfile/${userId}`,
+  {
+    headers: {
+      userid: userId,
+    },
+  }
+);
 
       setUserDetails(userRes.data);
 
       const repoRes = await axios.get(
-        `http://localhost:3000/repo/user/${userId}`
-      );
+  `http://localhost:3000/repo/user/${userId}`,
+  {
+    headers: {
+      userid: userId,
+    },
+  }
+);
 
       setRepositories(repoRes.data.repositories || []);
     } catch (err) {
@@ -57,15 +68,39 @@ const Profile = () => {
     }
   };
 
-  const logout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("userId");
-    localStorage.removeItem("username");
+  const logout = async () => {
+  const result = await Swal.fire({
+    title: "Logout?",
+    text: "Are you sure you want to logout?",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Logout",
+    cancelButtonText: "Cancel",
+    confirmButtonColor: "#d33",
+    cancelButtonColor: "#238636",
+    background: "#161b22",
+    color: "#fff",
+  });
 
-    setCurrentUser(null);
+  if (!result.isConfirmed) return;
 
-    navigate("/auth", { replace: true });
-  };
+  localStorage.removeItem("token");
+  localStorage.removeItem("userId");
+  localStorage.removeItem("username");
+
+  setCurrentUser(null);
+
+  await Swal.fire({
+    icon: "success",
+    title: "Logged Out",
+    text: "You have been logged out successfully.",
+    background: "#161b22",
+    color: "#fff",
+    confirmButtonColor: "#238636",
+  });
+
+  navigate("/auth", { replace: true });
+};
 
   return (
     <Layout>

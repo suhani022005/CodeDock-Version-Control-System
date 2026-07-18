@@ -29,18 +29,24 @@
 }
 
 .visibility {
-  padding: 6px 16px;
-  border: 1px solid #30363d;
+  display: inline-block;
+  margin-top: 18px;              /* Space between description and badge */
+  padding: 8px 18px;
   border-radius: 25px;
-  color: #8b949e;
-  font-size: 14px;
-}
 
+  background: rgba(46, 160, 67, 0.15);
+  border: 1px solid #2ea043;
+  color: #3fb950;
+
+  font-size: 14px;
+  font-weight: 600;
+}
 /* ================= DESCRIPTION ================= */
 .description {
   color: #8b949e;
   line-height: 1.6;
-  margin-top: 5px;
+  margin-top: 8px;
+  margin-bottom: 20px;
 }
 
 /* ================= INFO CARDS ================= */
@@ -83,13 +89,30 @@
 /* ================= STATUS ================= */
 .status {
   display: inline-block;
-  margin-top: 10px;
-  background: #238636;
-  color: white;
   padding: 5px 12px;
   border-radius: 20px;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 10px 12px 10px 0;
 }
 
+.issue-card .issue-btn {
+  margin-top: 10px;
+}
+
+.status.pending {
+  background: #f39c12;
+}
+
+.status.open {
+  background: #238636;
+}
+
+.status.closed {
+  background: #e74c3c;
+}
+ 
 /* ================= SYNC STATUS (FIXED SPACING) ================= */
 .sync-status {
   margin: 25px 0;

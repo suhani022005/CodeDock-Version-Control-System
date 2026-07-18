@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Dashboard.css";
 import Layout from "../../layout/Layout";
+import Swal from "sweetalert2";
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -21,8 +22,13 @@ const Dashboard = () => {
       setLoading(true);
 
       const res = await fetch(
-        `http://localhost:3000/repo/user/${userId}`
-      );
+  `http://localhost:3000/repo/user/${userId}`,
+  {
+    headers: {
+      userid: userId,
+    },
+  }
+);
 
       const data = await res.json();
 
@@ -43,8 +49,15 @@ const Dashboard = () => {
     if (!userId) return;
 
     try {
-      const res = await fetch("http://localhost:3000/repo/all");
-      const data = await res.json();
+      const res = await fetch(
+  "http://localhost:3000/repo/all",
+  {
+    headers: {
+      userid: userId,
+    },
+  }
+);
+const data = await res.json();
 
       if (res.ok && Array.isArray(data)) {
         const filtered = data.filter(
@@ -66,19 +79,31 @@ const Dashboard = () => {
   }, [userId]);
 
   const deleteRepository = async (repoId) => {
-  const confirmDelete = window.confirm(
-    "Are you sure you want to delete this repository?"
-  );
+  const result = await Swal.fire({
+    title: "Delete Repository?",
+    text: "This action cannot be undone.",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Delete",
+    cancelButtonText: "Cancel",
+    confirmButtonColor: "#d33",
+    cancelButtonColor: "#238636",
+    background: "#161b22",
+    color: "#fff",
+  });
 
-  if (!confirmDelete) return;
+  if (!result.isConfirmed) return;
 
   try {
     const res = await fetch(
-      `http://localhost:3000/repo/delete/${repoId}`,
-      {
-        method: "DELETE",
-      }
-    );
+  `http://localhost:3000/repo/delete/${repoId}`,
+  {
+    method: "DELETE",
+    headers: {
+      userid: userId,
+    },
+  }
+);
 
     const data = await res.json();
 
@@ -86,16 +111,31 @@ const Dashboard = () => {
       throw new Error(data.error || "Delete failed");
     }
 
-    alert("Repository deleted successfully!");
+    await Swal.fire({
+      icon: "success",
+      title: "Repository Deleted",
+      text: "Repository deleted successfully!",
+      background: "#161b22",
+      color: "#fff",
+      confirmButtonColor: "#238636",
+    });
 
-    fetchRepositories();
-    fetchSuggestedRepositories();
+    await fetchRepositories();
+await fetchSuggestedRepositories();
+
   } catch (err) {
     console.error(err);
-    alert(err.message);
+
+    Swal.fire({
+      icon: "error",
+      title: "Delete Failed",
+      text: err.message,
+      background: "#161b22",
+      color: "#fff",
+      confirmButtonColor: "#d33",
+    });
   }
 };
-
   const filteredRepositories = useMemo(() => {
     return repositories.filter((repo) =>
       repo?.name?.toLowerCase().includes(searchQuery.toLowerCase())

@@ -3,6 +3,7 @@ import { useAuth } from "../../authContext";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../../api/Axios";
 import "./auth.css";
+import Swal from "sweetalert2";
 
 import logo from "../../assets/codedoc-logo.png";
 
@@ -18,10 +19,17 @@ const Signup = () => {
   const handleSignup = async (e) => {
     e.preventDefault();
 
-    if (!username.trim() || !email.trim() || !password.trim()) {
-      alert("Please fill all fields");
-      return;
-    }
+if (!username.trim() || !email.trim() || !password.trim()) {
+  Swal.fire({
+    icon: "warning",
+    title: "Missing Fields",
+    text: "Please fill all fields",
+    background: "#161b22",
+    color: "#fff",
+    confirmButtonColor: "#238636",
+  });
+  return;
+}
 
     try {
       setLoading(true);
@@ -43,11 +51,26 @@ const Signup = () => {
       setEmail("");
       setPassword("");
 
-      alert("Signup successful!");
-      navigate("/");
+      Swal.fire({
+  icon: "success",
+  title: "Signup Successful!",
+  text: "Your account has been created.",
+  background: "#161b22",
+  color: "#fff",
+  confirmButtonColor: "#238636",
+}).then(() => {
+  navigate("/");
+});
     } catch (err) {
       console.error("Signup Error:", err);
-      alert(err.response?.data?.message || "Signup failed");
+      Swal.fire({
+  icon: "error",
+  title: "Signup Failed",
+  text: err.response?.data?.message || "Signup failed",
+  background: "#161b22",
+  color: "#fff",
+  confirmButtonColor: "#d33",
+});
     } finally {
       setLoading(false);
     }
@@ -68,6 +91,7 @@ const Signup = () => {
           <label className="label">Username</label>
           <input
             className="input"
+            type="text"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             disabled={loading}
@@ -78,6 +102,7 @@ const Signup = () => {
           <label className="label">Email</label>
           <input
             className="input"
+            type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             disabled={loading}

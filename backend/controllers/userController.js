@@ -99,10 +99,6 @@ async function login(req, res) {
 
     const isMatch = await bcrypt.compare(password, user.password);
 
-    console.log("Entered Password:", password);
-    console.log("Stored Hash:", user.password);
-    console.log("Password Match:", isMatch);
-
     if (!isMatch) {
       return res.status(400).json({
         message: "Invalid credentials!",
@@ -151,7 +147,13 @@ async function getAllUsers(req, res) {
 async function getUserProfile(req, res) {
   try {
     await connectClient();
+    const loggedInUserId = req.headers.userid;
 
+if (loggedInUserId !== req.params.id) {
+  return res.status(403).json({
+    message: "Access denied",
+  });
+}
     const db = client.db("codedock");
     const usersCollection = db.collection("users");
 
@@ -181,8 +183,16 @@ async function getUserProfile(req, res) {
 
 
 async function updateUserProfile(req, res) {
+  
   try {
     await connectClient();
+    const loggedInUserId = req.body.userId;
+
+if (loggedInUserId !== req.params.id) {
+  return res.status(403).json({
+    message: "You can only edit your own profile",
+  });
+}
 
     const db = client.db("codedock");
     const usersCollection = db.collection("users");
@@ -259,7 +269,13 @@ res.json({
 async function deleteUserProfile(req, res) {
   try {
     await connectClient();
+    const loggedInUserId = req.body.userId;
 
+if (loggedInUserId !== req.params.id) {
+  return res.status(403).json({
+    message: "You can only delete your own profile",
+  });
+}
     const db = client.db("codedock");
     const usersCollection = db.collection("users");
 

@@ -3,6 +3,7 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import Layout from "../../layout/Layout";
 import "./EditProfile.css";
+import Swal from "sweetalert2";
 
 const EditProfile = () => {
   const navigate = useNavigate();
@@ -28,8 +29,13 @@ const EditProfile = () => {
   const fetchProfile = async () => {
     try {
       const res = await axios.get(
-        `http://localhost:3000/user/userProfile/${userId}`
-      );
+  `http://localhost:3000/user/userProfile/${userId}`,
+  {
+    headers: {
+      userid: userId,
+    },
+  }
+);
 
       setFormData({
         username: res.data.username || "",
@@ -64,7 +70,14 @@ const EditProfile = () => {
     if (!file) return;
 
     if (file.size > 5 * 1024 * 1024) {
-      alert("Image size should be less than 5MB");
+      Swal.fire({
+  icon: "warning",
+  title: "Image Too Large",
+  text: "Image size should be less than 5MB.",
+  background: "#161b22",
+  color: "#fff",
+  confirmButtonColor: "#238636",
+});
       return;
     }
 
@@ -82,6 +95,8 @@ const EditProfile = () => {
         data.append(key, formData[key]);
       });
 
+data.append("userId", userId);
+
       if (profileImage) {
         data.append("profileImage", profileImage);
       }
@@ -91,6 +106,7 @@ const EditProfile = () => {
         data,
         {
           headers: {
+            userid: userId,
             "Content-Type": "multipart/form-data",
           },
         }
@@ -98,12 +114,27 @@ const EditProfile = () => {
 
       localStorage.setItem("username", formData.username);
 
-      alert("Profile Updated Successfully");
+      await Swal.fire({
+  icon: "success",
+  title: "Profile Updated",
+  text: "Your profile has been updated successfully.",
+  background: "#161b22",
+  color: "#fff",
+  confirmButtonColor: "#238636",
+});
 
-      navigate("/profile");
+navigate("/profile");
+
     } catch (err) {
       console.error(err);
-      alert("Failed to update profile");
+      Swal.fire({
+  icon: "error",
+  title: "Update Failed",
+  text: err.response?.data?.error || "Failed to update profile.",
+  background: "#161b22",
+  color: "#fff",
+  confirmButtonColor: "#d33",
+});
     }
   };
 

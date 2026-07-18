@@ -12,10 +12,10 @@ const IssueSchema = new Schema(
       required: true,
     },
     status: {
-      type: String,
-      enum: ["open", "closed"],
-      default: "open",
-    },
+  type: String,
+  enum: ["pending", "open", "closed"],
+  default: "pending",
+},
     repository: {
       type: Schema.Types.ObjectId,
       ref: "Repository",
